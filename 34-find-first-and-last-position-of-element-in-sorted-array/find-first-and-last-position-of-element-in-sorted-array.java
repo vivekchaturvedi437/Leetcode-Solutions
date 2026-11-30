@@ -1,15 +1,15 @@
 class Solution {
     public int[] searchRange(int[] nums, int target) {
+        int n = nums.length;
 
-        int lb = lowerBound(nums, target);
-        if(lb == nums.length || nums[lb] != target) return new int[]{-1, -1};
+        int lb = lowerBound(nums, n, target);
+        if(lb == n || nums[lb] != target) return new int[]{-1, -1};
 
-        return new int[]{lb, upperBound(nums, target)};
+        return new int[]{lb, upperBound(nums, n, target)-1};
     }
 
-            public static int lowerBound(int[] nums, int x){
+            private static int lowerBound(int[] nums, int n, int x){
 
-            int n = nums.length;
             int low = 0, high = n-1;
             int ans = n;
 
@@ -28,22 +28,21 @@ class Solution {
              return ans;
         }
 
-        public static int upperBound(int[] nums, int x){
+        private static int upperBound(int[] nums, int n, int x){
 
-            int n = nums.length;
             int low = 0, high = n-1;
-            int ans = -1;
+            int ans = n;
 
             while(low <= high){
                 
                 int mid = low+(high-low)/2;
 
-                if(nums[mid] <= x){
+                if(nums[mid] > x){
                     ans = mid;
-                    low = mid+1;
+                    high = mid-1;
                 }
                 else{
-                    high = mid-1;
+                    low = mid+1;
                 }
             }
             return ans;
