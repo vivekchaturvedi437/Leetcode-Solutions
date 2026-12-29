@@ -16,9 +16,7 @@ class Solution {
             else{
                 depth--;
                 if(depth > 0){
-                    if(s.charAt(i) == ')'){
-                        result.append(s.charAt(i));
-                    }
+                    result.append(s.charAt(i));
                 }
             }
         }
